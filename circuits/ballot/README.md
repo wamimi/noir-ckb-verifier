@@ -87,27 +87,26 @@ and through the backend's R1CS, checks the public wire layout, prints the counts
 the kept files for voter secrets and identity commitments. `--dev-key` adds a throwaway
 single-party key, one proof and three verifications.
 
-## Result (15 November 2026)
+## Result (2 December 2026, depth 19)
 
-Nargo 1.0.0-beta.18 (`99bb8b5c`, official Linux x86_64 binary), `noir-lang/poseidon`
-v0.2.6 (`00f87918`), backend `828025f`, snarkjs 0.7.5. The backend's `noir-cli` was built
-with Rust 1.97.0, not the pinned host Rust 1.95.0. Not yet repeated on the pinned macOS
-toolchain.
-
-This run was at depth 20. The depth was then set to 19, which the depth table below puts
-at 16,255 constraints and a power-14 setup; the run has not been repeated at depth 19.
+macOS ARM64, Nargo 1.0.0-beta.18, `noir-lang/poseidon` v0.2.6 (`00f87918`), backend
+`828025f`, snarkjs 0.7.5.
 
 | Item | Value |
 | --- | --- |
 | Noir tests | 26 passed (5 in `hashes`, 21 in `vote`) |
 | Differential cases, Noir execution against backend R1CS | 25 of 25 agreed: 8 accepted, 17 rejected |
-| R1CS | 16,971 constraints, 16,993 wires, 41 private and 7 public inputs, 0 outputs |
-| R1CS identical across accepted cases | yes (one SHA-256) |
+| R1CS | 16,255 constraints, 16,276 wires, 39 private and 7 public inputs, 0 outputs |
+| R1CS identical across accepted cases | yes (one SHA-256, `e4ba891b...c891ba`) |
 | Public values in wires 1 to 7, in the listed order | yes, in every accepted case |
-| Powers of tau needed | 2^15 (16,979 rows: constraints, public inputs and one) |
+| Powers of tau needed | 2^14 (16,263 rows: constraints, public inputs and one) |
 | Fits the private tally's 2^12 file (4,096) | **no** |
-| Throwaway development key | local powers of tau of power 15, one contribution; proof verified; the same proof was rejected with the other choice and with another nullifier; proof time 3.3 s on a 2-core server (snarkjs, Node); key 9.6 MB; setup 13 min. Key and powers-of-tau file were deleted with the run |
+| Throwaway development key | local powers of tau of power 14, one contribution; proof verified; the same proof was rejected with the other choice and with another nullifier; proof time 1.0 s on an Apple Silicon laptop (snarkjs, Node); key 8.3 MB; setup 82 s. Key and powers-of-tau file were deleted with the run |
 | Leak scan | 14 values (7 voter secrets, 7 identity commitments), 0 hits. The run keeps one file, `results.json`, so the scan covers little: its use is to catch a later change that starts keeping more |
+
+An earlier run on 15 November 2026 at depth 20 (Linux x86_64, backend built with Rust
+1.97.0) gave 16,971 constraints, 41 private inputs and a power-15 setup, with the same 26
+tests and 25 agreeing cases.
 
 ### The circuit does not fit a 2^12 setup
 

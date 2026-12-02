@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 CIRCUIT = ROOT / "circuits/ballot"
 POSEIDON_DEP = 'poseidon = { tag = "v0.2.6", git = "https://github.com/noir-lang/poseidon" }'
-DEPTH = 20
+DEPTH = 19
 PUBLIC = ["voter_root", "election_lo", "election_hi", "nullifier", "choice", "ctx_lo", "ctx_hi"]
 PRIVATE = ["secret"] + [f"s{i}" for i in range(DEPTH)] + [f"b{i}" for i in range(DEPTH)]
 

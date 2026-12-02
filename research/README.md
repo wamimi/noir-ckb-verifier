@@ -63,6 +63,7 @@ the rest are from Rust 1.97.0 and are marked.
 | Tree append, depth 20, one leaf / 64 leaves | 8.27M / 0.54M per leaf | pinned |
 | Merkle membership, depth 16 / 20 / 32 | 11,459 / 14,323 / 22,915 constraints | pinned Nargo and backend |
 | Ballot vote circuit, depth 20 | 16,971 constraints, 16,993 wires, 7 public inputs; 716 per tree level plus 2,651; powers of tau 2^15 | pinned Nargo; backend at the pinned revision built with 1.97.0 |
+| Ballot vote circuit, depth 19 (chosen) | 16,255 constraints, 16,276 wires, 7 public inputs; powers of tau 2^14; throwaway-key proof 1.0 s on an Apple Silicon laptop | pinned Nargo, macOS ARM64 |
 | Join-split 2-in 2-out, depth 20 / 32 | 37,862 / 55,046 constraints | pinned Nargo and backend |
 | Tally compiled with Noir 1.0.0-rc.7, read through the decoder bridge | frozen ceremony R1CS byte for byte; ceremony-key proof verified. One circuit; not evidence of Noir 1.x support | backend built with 1.97.0 |
 | Browser proof, private tally | 0.12 s laptop; 1.8 s (first 2.7 s) entry-level phone; 0.76 s 2-core server | pinned build on the laptop |
@@ -94,7 +95,7 @@ the rest are from Rust 1.97.0 and are marked.
 | --- | --- |
 | The linter is the trusted part of the generator, and the first external review found five holes in it that its own negative tests had missed | R0 to R4 reviewed and corrected. The corrected linter has not been reviewed again |
 | A soundness issue in an upstream dependency, reported privately; the ballot box and shielded pool must not rely on multi-key SMT proofs until it is resolved | Prerequisite of milestone 6 (R2 S2b). No ballot box or pool deployment before it is resolved |
-| The ballot vote circuit is unreviewed, was run with a throwaway key only, and at 16,971 constraints needs a powers-of-tau file of power 15 at depth 20; depth 19 was chosen, which needs power 14. The tally's power-12 file holds an electorate of four | Review, a rerun at depth 19 and a new setup before milestone 6 (R2 S2a) |
+| The ballot vote circuit is unreviewed, was run with a throwaway key only, and at 16,971 constraints needs a powers-of-tau file of power 15 at depth 20; depth 19 was chosen, which needs power 14. The tally's power-12 file holds an electorate of four | Review and a new setup before milestone 6 (R2 S2a). The depth-19 run passed on 2 December 2026: 16,255 constraints, power 14 |
 | A relayer or miner can leave ballots out, and closing makes that final | Stated as an assumption; no detection is claimed |
 | The decoder bridge admits Brillig that the backend's VM executes differently, and several of its fail-closed claims did not hold | Bridge restricted to a validated instruction set (R1 N2); Noir 1.x support moved to its own milestone |
 | A spec can lack a rule the application needs; generated tests cannot see that | Application properties and circuit relation tests written by the developer (R0 section 8); a limit of the approach, not a solved problem |
